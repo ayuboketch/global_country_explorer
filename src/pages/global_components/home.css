@@ -1,0 +1,113 @@
+.home-container {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+.home-content{
+    /* border: 1px solid black; */
+    height: auto;
+    width: 100%;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    flex-wrap: wrap;
+    background-color: rgba(45, 43, 43, 0.4);
+
+}
+.mini-content {
+  margin: 10px;
+    height: 300px;
+    width: 350px;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    flex-direction: column;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-radius: 20px;
+  border: 1px solid rgba(185, 185, 185, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0px 0px rgba(255, 255, 255, 0);
+  position: relative;
+  overflow: hidden;
+}
+
+.mini-content:hover {
+  scale: 95%;
+  transition: ease-in-out 0.3s;
+  cursor: pointer;
+  transform: scale(1.1);
+}
+
+.mini-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+}
+
+.mini-content::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8),
+    transparent,
+    rgba(255, 255, 255, 0.3)
+  );
+}
+
+.mini-mini-content {
+    /* border: 1px solid blue; */
+    border-radius: 10px;
+    height: 200px;
+    width: 300px;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    /* border-top: 50px solid transparent; */
+    position: relative;
+    top: -10px;
+}
+
+.more_information {
+    /* border: 1px solid green; */
+    border-radius: 10px;
+    flex-wrap: wrap;
+    width: 300px;
+    position: relative;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    text-align: center;
+}
+
+.welcome-header {
+  background-color: rgba(0, 0, 0, 0.4);
+  text-align: center;
+  /* border: 1px solid red; */
+  border: 0px; 
+  margin: 0px; 
+  padding: 0px;
+}
+
+@media (max-width: 768px) {
+  .welcome-header {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.4);
+  }
+}
