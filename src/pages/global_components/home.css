@@ -111,3 +111,16 @@
     background: rgba(255, 255, 255, 0.4);
   }
 }
+
+.country-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.2s ease-in-out;
+}
+
+.country-link:hover {
+  transform: scale(1.03);
+  text-decoration: none;
+  color: inherit;
+}

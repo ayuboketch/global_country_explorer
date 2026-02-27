@@ -3,6 +3,7 @@ import Home from './pages/home'
 import About from './pages/about'
 import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
+import CountryDetails from './pages/CountryDetails'
 
 function App() {
 
@@ -11,7 +12,7 @@ function App() {
       <div className="App">
         <Routes>
           <Route path="/" element={<Home />} />
-
+          <Route path="/country/:countryCode" element={<CountryDetails />} />
           <Route path="/about" element={<About />} />
         </Routes>
       </div>
