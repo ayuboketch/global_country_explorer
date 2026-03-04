@@ -5,6 +5,7 @@ import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import './navbar_component.css';
 
 export default function NavbarComponent(props) {
   const { searchTerm, setSearchTerm, suggestions = [], setSelectedRegion } = props;
@@ -22,9 +23,9 @@ export default function NavbarComponent(props) {
   };
 
   return (
-    <Navbar expand="lg" className="custom-navbar" sticky="top">
+    <Navbar expand="lg" className="custom-navbar" sticky="top" variant="dark">
       <Container>
-        <Navbar.Brand href="#home" title="countries icons">
+        <Navbar.Brand href="/" title="countries icons">
             <img
                 src='src/assets/countries.png'
                 width="30"
@@ -36,7 +37,7 @@ export default function NavbarComponent(props) {
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="me-auto">
-            <Nav.Link href="#link">All Countries</Nav.Link>
+            <Nav.Link href="/" onClick={() => props.allCountries()}>All Countries</Nav.Link>
             <NavDropdown title="Region" id="basic-nav-dropdown">
               <NavDropdown.Item href="#action/3.1" onClick={() => props.setSelectedRegion('Africa')}>Africa</NavDropdown.Item>
               <NavDropdown.Item href="#action/3.2" onClick={() => props.setSelectedRegion('Americas')}>
@@ -64,7 +65,7 @@ export default function NavbarComponent(props) {
             />
 
             {showDropdown && suggestions.length > 0 && (
-              <div className="dropdown-box">
+              <div className="dropdown-box" id="basic-nav-dropdown">
                 {suggestions.map((country) => (
                   <div
                     key={country.cca3}

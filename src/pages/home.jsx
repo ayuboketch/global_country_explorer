@@ -21,7 +21,26 @@ function Home() {
   }, []);
 
   const filteredSearchResult = countries.filter(country => {
+    console.log(country.name.common.toLowerCase().includes(searchTerm.toLowerCase()));
     return country.name.common.toLowerCase().includes(searchTerm.toLowerCase());
+  });
+  const filteredByRegion = countries.filter(country => {
+    console.log(country.region === selectedRegion || selectedRegion === '');
+    return country.region === selectedRegion || selectedRegion === '';
+  });
+  const allCountries = countries.map(country => {
+    return (
+      <div className="home-content">
+        {countries.map((country) => (
+          <Link to={`/country/${country.cca3}`} key={country.cca3} className="country-link">
+            <div className="mini-content">
+              <img className="mini-mini-content" src={country.flags.png} alt={country.name.common} />
+              <button className="more_information">{country.name.common}</button>
+            </div>
+          </Link>
+        ))}
+      </div>
+    )
   });
 
   const suggestions = filteredSearchResult.slice(0, 5);
@@ -33,6 +52,7 @@ function Home() {
         setSearchTerm={setSearchTerm} 
         setSelectedRegion={setSelectedRegion} 
         suggestions = {suggestions}
+        allCountries = {allCountries}
       />
       {/* className="welcome-header" */}
       <div style={{ textAlign: 'center', marginTop: '0px', background: 'rgba(45, 44, 44, 0.4)', padding: '20px' }}>
@@ -40,7 +60,7 @@ function Home() {
         <p>Welcome to the Global Country Explorer!</p>
       </div>
       <div className="home-content">
-        {countries.map((country) => (
+        {filteredByRegion.map((country) => (
           <Link to={`/country/${country.cca3}`} key={country.cca3} className="country-link">
             <div className="mini-content">
               <img className="mini-mini-content" src={country.flags.png} alt={country.name.common} />

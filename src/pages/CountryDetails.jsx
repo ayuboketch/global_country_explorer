@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './CountryDetails.css';
+// import NavbarComponent from './global_components/navbar_component.jsx';
 
 function CountryDetails() {
   const { countryCode } = useParams();
@@ -29,6 +30,12 @@ function CountryDetails() {
 
   return (
     <div className="country-details-container">
+      {/* <NavbarComponent 
+        searchTerm={searchTerm} 
+        setSearchTerm={setSearchTerm} 
+        setSelectedRegion={setSelectedRegion} 
+        suggestions = {suggestions}
+      /> */}
       <Link to="/" className="btn btn-light mb-4"> &larr; Back to Home</Link>
       <div className="row">
         <div className="col-md-6">
